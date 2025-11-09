@@ -1,0 +1,35 @@
+name: Deploy ML Model
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.10"
+
+    - name: Install dependencies
+      run: |
+        pip install -r lesson-14-mlops/requirements.txt
+
+    - name: Run tests
+      run: pytest lesson-14-mlops/tests
+
+    - name: Build Docker image
+      run: docker build -t image-classifier:latest ./lesson-14-mlops
+
+    - name: Push to Docker Hub
+      run: |
+        echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u ${{ secrets.DOCKER_USERNAME }} --password-stdin
+        docker tag image-classifier ${{ secrets.DOCKER_USERNAME }}/image-classifier:latest
+        docker push ${{ secrets.DOCKER_USERNAME }}/image-classifier:latest

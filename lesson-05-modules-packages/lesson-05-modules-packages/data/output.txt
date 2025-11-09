@@ -1,0 +1,2 @@
+This is written to a file.
+File modes: 'r' (read), 'w' (write), 'a' (append)

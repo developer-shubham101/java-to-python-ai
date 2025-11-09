@@ -1,0 +1,19 @@
+# Development dependencies
+# Install with: pip install -r dev-requirements.txt
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Code formatting
+black>=23.9.0
+
+# Type checking
+mypy>=1.6.0
+
+# Linting (optional)
+flake8>=6.1.0
+
+# HTTP client for testing
+httpx>=0.25.0
+
